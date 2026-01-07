@@ -5,6 +5,7 @@ import morgan from "morgan";
 import { ratesJob } from "./jobs/ratesCron";
 import ratesRouter from "./routes/rates.routes";
 import docsRouter from "./routes/docs.routes";
+import metaWebhookRouter from "./routes/metaWebhook.routes";
 import notFound from "./middlewares/notFound";
 
 
@@ -18,6 +19,7 @@ ratesJob.start();
 
 app.use("/api/rates/", ratesRouter);
 app.use("/docs/", docsRouter);
+app.use("/webhook/", metaWebhookRouter);
 
 app.use(notFound);
 
